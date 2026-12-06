@@ -50,7 +50,10 @@ function isExtensionNewTab(url) {
   return (
     lower.startsWith('chrome://newtab') ||
     lower.startsWith('edge://newtab') ||
-    (lower.startsWith('chrome-extension://') && lower.endsWith('/newtab.html'))
+    lower.startsWith('about:newtab') ||
+    lower.startsWith('about:home') ||
+    ((lower.startsWith('chrome-extension://') || lower.startsWith('moz-extension://')) &&
+      lower.endsWith('/newtab.html'))
   );
 }
 

@@ -4,7 +4,7 @@
 ![Manifest V3](https://img.shields.io/badge/Chrome-Manifest%20V3-0f766e?style=flat-square)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE)
 
-A calm, cinematic Chrome New Tab extension (`Manifest V3`) built around a centered editorial hero, frosted glass pill search with AI bangs and open-tab/bookmark search, a slide-out Tasks drawer with daily recurring routines, Zen photo-only mode, and adaptive light/dark scenic photography.
+A calm, cinematic Chrome & Firefox New Tab extension (`Manifest V3`) built around a centered editorial hero, frosted glass pill search with AI bangs and open-tab/bookmark search, a slide-out Tasks drawer with daily recurring routines, Zen photo-only mode, and adaptive light/dark scenic photography.
 
 ![Northstar New Tab Dashboard](docs/preview.png)
 
@@ -46,7 +46,9 @@ A calm, cinematic Chrome New Tab extension (`Manifest V3`) built around a center
 
 You can add or remove custom URL templates (`https://example.com/search?q=%s`) inside **Settings -> Search Bangs**.
 
-## Installation (Chrome / Chromium)
+## Installation
+
+### Chrome / Chromium / Edge
 
 1. Clone this repository:
 
@@ -58,6 +60,14 @@ You can add or remove custom URL templates (`https://example.com/search?q=%s`) i
 3. Enable **Developer mode** in the top-right corner.
 4. Click **Load unpacked** and select the cloned `northstar` folder.
 5. Open a new tab (`Ctrl+T` / `Cmd+T`).
+
+### Firefox (115+)
+
+1. Open Firefox and navigate to `about:debugging#/runtime/this-firefox`.
+2. Click **Load Temporary Add-on...** and select [manifest.json](manifest.json) inside the cloned `northstar` folder.
+3. Open a new tab (`Ctrl+T` / `Cmd+T`). If prompted by Firefox MV3 for optional site permissions (such as `api.unsplash.com` or `gemini.google.com`), grant access in `about:addons` -> **Northstar** -> **Permissions** (or when prompted via **Refresh wallpaper**).
+
+*(Note: Standard release Firefox clears temporary add-ons on browser restart; for persistent unsigned local testing, use Firefox Developer Edition or Nightly with `xpinstall.signatures.required` set to `false`.)*
 
 ## Optional Unsplash Setup
 

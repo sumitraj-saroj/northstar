@@ -38,6 +38,13 @@ test('flattenBookmarkTree collects HTTP/HTTPS bookmark leaves recursively', () =
 test('filterTabsAndBookmarks ranks matches, filters newtab, and respects @tabs / @bm modes', () => {
   const tabs = [
     { id: 1, windowId: 10, title: 'New Tab - Northstar', url: 'chrome://newtab/' },
+    { id: 11, windowId: 10, title: 'Firefox Home', url: 'about:newtab' },
+    {
+      id: 12,
+      windowId: 10,
+      title: 'Northstar',
+      url: 'moz-extension://1234-5678/newtab.html',
+    },
     { id: 2, windowId: 10, title: 'GitHub Issues', url: 'https://github.com/issues' },
     { id: 3, windowId: 11, title: 'YouTube Music', url: 'https://music.youtube.com' },
   ];

@@ -525,9 +525,14 @@ body.is-zen .wallpaper-scrim {
 
 .main-focus-form.is-set .main-focus-input {
   width: auto;
-  field-sizing: content;
   min-width: 120px;
   max-width: min(480px, 76vw);
+}
+
+@supports (field-sizing: content) {
+  .main-focus-form.is-set .main-focus-input {
+    field-sizing: content;
+  }
 }
 
 .main-focus-input::placeholder {

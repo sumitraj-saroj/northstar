@@ -408,6 +408,52 @@ function getFocusEntry(dateKey) {
   return { text: String(raw.text || ''), done: Boolean(raw.done) };
 }
 
+let focusMeasureCanvas = null;
+
+function syncMainFocusInputWidth() {
+  if (!el.mainFocusForm.classList.contains('is-set')) {
+    el.mainFocusInput.style.width = '';
+    return;
+  }
+  if (globalThis.CSS?.supports?.('field-sizing', 'content')) {
+    el.mainFocusInput.style.width = '';
+    return;
+  }
+
+  const text = el.mainFocusInput.value || '';
+  if (!text) {
+    el.mainFocusInput.style.width = '';
+    return;
+  }
+
+  if (!focusMeasureCanvas) {
+    focusMeasureCanvas = document.createElement('canvas');
+  }
+  const ctx = focusMeasureCanvas.getContext('2d');
+  if (!ctx) return;
+
+  const computed = getComputedStyle(el.mainFocusInput);
+  ctx.font =
+    computed.font ||
+    `${computed.fontStyle} ${computed.fontWeight} ${computed.fontSize} ${computed.fontFamily}`;
+
+  const measured = Math.ceil(ctx.measureText(text).width) + 12;
+  const maxWidth = Math.min(480, Math.round(window.innerWidth * 0.76));
+  const clamped = Math.max(120, Math.min(measured, maxWidth));
+  el.mainFocusInput.style.width = `${clamped}px`;
+}
+
+async function ensureHostOriginPermission(originPattern) {
+  if (typeof chrome === 'undefined' || !chrome.permissions?.contains) return true;
+  try {
+    const has = await chrome.permissions.contains({ origins: [originPattern] });
+    if (has) return true;
+    return await chrome.permissions.request({ origins: [originPattern] });
+  } catch {
+    return true;
+  }
+}
+
 function renderMainFocus() {
   const entry = getFocusEntry(todayKey);
   const hasText = Boolean(entry.text);
@@ -417,6 +463,7 @@ function renderMainFocus() {
   el.mainFocusInput.classList.toggle('completed', entry.done && hasText);
   el.mainFocusCheckLabel.hidden = !hasText;
   el.clearMainFocus.hidden = !hasText;
+  syncMainFocusInputWidth();
 }
 
 /* -------------------- Tasks Drawer -------------------- */
@@ -1149,7 +1196,13 @@ function bindEvents() {
     el.mainFocusInput.blur();
   });
 
+  el.mainFocusInput.addEventListener('input', () => {
+    if (el.mainFocusForm.classList.contains('is-set')) {
+      syncMainFocusInputWidth();
+    }
+  });
   el.mainFocusInput.addEventListener('change', saveMainFocus);
+  window.addEventListener('resize', syncMainFocusInputWidth);
   el.mainFocusDone.addEventListener('change', saveMainFocus);
   el.clearMainFocus.addEventListener('click', async () => {
     delete state.focusByDate[todayKey];
@@ -1441,10 +1494,14 @@ function bindEvents() {
     state.settings.unsplashAccessKey = el.settingUnsplashKey.value.trim();
     await persist();
     if (state.settings.unsplashAccessKey) {
-      applyWallpaperAndEnsureDaily();
-    } else {
-      applyWallpaperAndEnsureDaily();
+      const granted = await ensureHostOriginPermission('https://api.unsplash.com/*');
+      if (!granted) {
+        el.wallpaperStatus.textContent =
+          'Allow access to api.unsplash.com in extension permissions to fetch Unsplash wallpapers.';
+        return;
+      }
     }
+    applyWallpaperAndEnsureDaily();
   });
 
   el.settingLightCollection.addEventListener('change', async () => {
@@ -1470,6 +1527,14 @@ function bindEvents() {
     state.settings.customWallpaperDataUrl = '';
     state.settings.customWallpaperUrl = '';
     await persist();
+    if (state.settings.unsplashAccessKey) {
+      const granted = await ensureHostOriginPermission('https://api.unsplash.com/*');
+      if (!granted) {
+        el.wallpaperStatus.textContent =
+          'Allow access to api.unsplash.com in extension permissions to fetch Unsplash wallpapers.';
+        return;
+      }
+    }
     await applyWallpaperAndEnsureDaily({ forceRefresh: true });
     renderSettingsModal();
   });
@@ -1759,6 +1824,7 @@ async function init() {
   renderAll();
   renderTimerSnapshot(focusTimer.getSnapshot());
   bindEvents();
+  document.fonts?.ready?.then(() => syncMainFocusInputWidth()).catch(() => {});
 
   setInterval(updateClockAndGreeting, 15000);
 }

@@ -17,11 +17,10 @@ Thanks for considering a contribution to Northstar.
    npm test
    ```
 
-3. Load the extension in Chrome / Chromium:
-   - Open `chrome://extensions`
-   - Enable **Developer mode**
-   - Click **Load unpacked** and select the cloned `northstar` directory
-   - Open a new tab (`Ctrl+T` / `Cmd+T`) to test live changes, and click **Reload** on the extension card after editing `manifest.json` or `src/geminiContent.js`
+3. Load the extension in Chrome or Firefox:
+   - **Chrome / Chromium:** Open `chrome://extensions`, enable **Developer mode**, click **Load unpacked**, and select the cloned `northstar` directory.
+   - **Firefox:** Open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on...**, and select `manifest.json`.
+   - Open a new tab (`Ctrl+T` / `Cmd+T`) to test live changes, and reload the extension after editing `manifest.json` or `src/geminiContent.js`.
 
 ## Guidelines
 
