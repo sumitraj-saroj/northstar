@@ -955,7 +955,6 @@ function bindEvents() {
 
   el.zenExitBtn?.addEventListener('click', () => {
     setZenMode(false);
-    el.zenToggleBtn?.focus();
   });
 
   el.bangMenuBtn.addEventListener('click', (e) => {
