@@ -1,10 +1,19 @@
 {
-  "name": "northstar-dashboard",
+  "name": "northstar",
   "version": "1.0.0",
-  "private": true,
+  "description": "Minimal atmospheric Chrome New Tab dashboard for daily focus, tasks, AI search bangs, tab/bookmark search, and adaptive scenic photography.",
   "type": "module",
-  "description": "Northstar — Personal Chrome New Tab dashboard for daily tasks, calendar, focus timer, and motivation.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sumitraj-saroj/northstar.git"
+  },
+  "homepage": "https://github.com/sumitraj-saroj/northstar#readme",
+  "bugs": {
+    "url": "https://github.com/sumitraj-saroj/northstar/issues"
+  },
   "scripts": {
-    "test": "node --test tests/*.test.js"
+    "test": "node --test tests/*.test.js",
+    "check": "node --check src/app.js && node --check src/geminiContent.js"
   }
 }
