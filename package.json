@@ -1,0 +1,10 @@
+{
+  "name": "northstar-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Northstar — Personal Chrome New Tab dashboard for daily tasks, calendar, focus timer, and motivation.",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  }
+}

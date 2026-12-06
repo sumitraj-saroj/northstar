@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Northstar - Minimal Daily Dashboard",
+  "version": "1.0.0",
+  "description": "Minimal atmospheric new-tab dashboard for daily focus, tasks, quotes, AI search bangs, and adaptive light/dark scenic photography.",
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "permissions": [
+    "storage",
+    "tabs",
+    "bookmarks"
+  ],
+  "host_permissions": [
+    "https://api.unsplash.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://gemini.google.com/*"
+      ],
+      "js": [
+        "src/geminiContent.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

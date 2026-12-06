@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>New Tab - Northstar</title>
+    <link rel="stylesheet" href="styles/main.css" />
+  </head>
+  <body>
+    <div id="wallpaper-layer-a" class="wallpaper-layer is-active" aria-hidden="true"></div>
+    <div id="wallpaper-layer-b" class="wallpaper-layer" aria-hidden="true"></div>
+    <div id="wallpaper-scrim" class="wallpaper-scrim" aria-hidden="true"></div>
+
+    <div class="viewport-frame">
+      <!-- Top Bar (no divider line, low-contrast text that brightens on hover) -->
+      <header class="top-bar">
+        <div class="top-left-group">
+          <span class="brand-mark">Northstar</span>
+
+          <div id="links-widget-wrap" class="corner-popover-wrap" hidden>
+            <button id="toggle-links-popover" class="top-link-btn" type="button">Links</button>
+            <div id="links-popover" class="glass-surface corner-popover" hidden>
+              <div class="popover-header">
+                <span>Quick Links</span>
+                <button id="add-link-btn" class="text-action" type="button">Add link</button>
+              </div>
+              <div id="launchpad-grid" class="launchpad-grid"></div>
+            </div>
+          </div>
+
+          <div id="timer-widget-wrap" class="corner-popover-wrap" hidden>
+            <button id="toggle-timer-popover" class="top-link-btn" type="button">
+              Focus <span id="mini-timer-chip" class="tabular-num">25:00</span>
+            </button>
+            <div id="timer-popover" class="glass-surface corner-popover timer-popover" hidden>
+              <div class="popover-header">
+                <span>Focus Session</span>
+                <span id="focus-sessions-badge" class="muted-meta">0 today</span>
+              </div>
+              <div class="timer-mode-tabs">
+                <button id="mode-focus-btn" class="mode-tab active" type="button">Focus</button>
+                <button id="mode-break-btn" class="mode-tab" type="button">Break</button>
+              </div>
+              <div class="timer-readout-row">
+                <span id="timer-display" class="timer-display tabular-num">25:00</span>
+                <span id="timer-state-label" class="muted-meta">Ready</span>
+              </div>
+              <div class="timer-controls">
+                <button id="timer-toggle-btn" class="btn-primary" type="button">Start</button>
+                <button id="timer-reset-btn" class="btn-secondary" type="button">Reset</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <nav class="top-right-group" aria-label="Dashboard controls">
+          <span id="live-date" class="live-date">Sunday, Dec 6</span>
+          <button id="zen-toggle-btn" class="top-link-btn" type="button" title="Zen wallpaper view (Z)">Zen</button>
+          <button id="open-quotes-btn" class="top-link-btn" type="button">Quotes</button>
+          <button id="open-settings-btn" class="top-link-btn" type="button">Settings</button>
+        </nav>
+      </header>
+
+      <!-- Centered Vertical Hero Stack -->
+      <main class="center-stage">
+        <p id="greeting-text" class="greeting-text stagger-1">Good evening, Sumit</p>
+
+        <div class="clock-block stagger-2">
+          <time id="live-clock" class="live-clock tabular-num" aria-live="off">9:52</time>
+          <span id="live-ampm" class="live-ampm">PM</span>
+        </div>
+
+        <section class="focus-section stagger-3" aria-label="Main focus today">
+          <label for="main-focus-input" class="focus-label">What's your main focus today?</label>
+          <form id="main-focus-form" class="main-focus-form">
+            <label id="main-focus-check-label" class="round-check-wrap" title="Complete main focus" hidden>
+              <input id="main-focus-done" type="checkbox" />
+              <span class="round-check"></span>
+            </label>
+            <input
+              id="main-focus-input"
+              class="main-focus-input"
+              type="text"
+              maxlength="90"
+              placeholder="Write your single priority"
+              autocomplete="off"
+            />
+            <button id="clear-main-focus" class="clear-focus-btn" type="button" title="Clear focus" hidden>&times;</button>
+          </form>
+        </section>
+
+        <div class="search-wrap stagger-4">
+          <form id="search-form" class="search-pill glass-surface" role="search" aria-label="Web search">
+            <button
+              id="bang-menu-btn"
+              class="search-icon-btn"
+              type="button"
+              title="Search shortcuts (!)"
+              aria-label="Toggle search shortcuts"
+              aria-expanded="false"
+              aria-controls="bang-popover"
+            >
+              <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <line x1="16.65" y1="16.65" x2="21" y2="21" />
+              </svg>
+            </button>
+            <span id="active-bang-chip" class="bang-chip" hidden>
+              <span id="active-bang-name"></span>
+              <button id="clear-bang-btn" class="bang-chip-clear" type="button" aria-label="Clear selected engine">&times;</button>
+            </span>
+            <input
+              id="search-input"
+              class="search-input"
+              type="search"
+              placeholder="Search, ! for AI, @ for tabs"
+              autocomplete="off"
+              aria-autocomplete="list"
+              aria-controls="bang-popover"
+            />
+            <span id="search-hint" class="search-hint">Press / to search</span>
+          </form>
+
+          <div
+            id="bang-popover"
+            class="bang-popover glass-surface"
+            role="listbox"
+            aria-label="Search bangs"
+            hidden
+          ></div>
+        </div>
+      </main>
+
+      <!-- Bottom Row: Photo Attribution (left), Quote (center), Tasks Trigger (right) -->
+      <footer class="bottom-bar">
+        <div class="bottom-left-slot stagger-5">
+          <p id="photo-credit" class="photo-credit" hidden>
+            Photo by
+            <a id="credit-author-link" href="https://unsplash.com" target="_blank" rel="noopener noreferrer"></a>
+            on
+            <a id="credit-unsplash-link" href="https://unsplash.com" target="_blank" rel="noopener noreferrer">Unsplash</a>
+          </p>
+        </div>
+
+        <blockquote class="quote-block stagger-5" aria-label="Daily quote">
+          <p id="quote-text" class="quote-text"></p>
+          <footer class="quote-meta">
+            <span id="quote-author" class="quote-author"></span>
+            <span class="quote-actions">
+              <button id="quote-pin-btn" class="quote-btn" type="button">Pin</button>
+              <button id="quote-next-btn" class="quote-btn" type="button">Next</button>
+            </span>
+          </footer>
+        </blockquote>
+
+        <div class="bottom-right-trigger stagger-6">
+          <button
+            id="tasks-toggle-btn"
+            class="tasks-trigger glass-surface"
+            type="button"
+            aria-expanded="false"
+            aria-controls="tasks-drawer"
+          >
+            Tasks &middot; <span id="tasks-trigger-count" class="tabular-num">0</span>
+          </button>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Slide-out Tasks Drawer -->
+    <aside
+      id="tasks-drawer"
+      class="tasks-drawer glass-surface"
+      aria-label="Tasks panel"
+      aria-hidden="true"
+    >
+      <div class="drawer-header">
+        <div class="drawer-title-group">
+          <h2 class="drawer-title">Tasks</h2>
+          <button id="clear-done-btn" class="text-action muted-action" type="button" hidden>
+            Clear done
+          </button>
+        </div>
+        <button id="tasks-close-btn" class="drawer-close-btn" type="button" aria-label="Close tasks panel">
+          &times;
+        </button>
+      </div>
+
+      <div id="carryover-banner" class="carryover-row" hidden>
+        <span id="carryover-text"></span>
+        <button id="carryover-btn" class="text-action" type="button">Move to today</button>
+      </div>
+
+      <form id="add-task-form" class="add-task-form">
+        <label for="task-title-input" class="sr-only">Add a task</label>
+        <input
+          id="task-title-input"
+          class="drawer-task-input"
+          type="text"
+          maxlength="140"
+          placeholder="Add a task…"
+          autocomplete="off"
+          required
+        />
+      </form>
+
+      <ul id="task-list" class="task-list"></ul>
+      <p id="task-empty-state" class="task-empty" hidden>No remaining tasks for today.</p>
+    </aside>
+
+    <button
+      id="zen-exit-btn"
+      class="zen-exit-btn glass-surface"
+      type="button"
+      aria-label="Exit Zen mode"
+      hidden
+    >
+      Exit Zen (Z)
+    </button>
+
+    <!-- Settings Modal -->
+    <dialog id="settings-modal" class="modal-dialog" aria-labelledby="settings-title">
+      <div class="modal-surface glass-surface">
+        <div class="modal-header">
+          <h2 id="settings-title">Settings</h2>
+          <button class="btn-secondary close-modal-btn" data-close="settings-modal" type="button">Close</button>
+        </div>
+
+        <div class="modal-body">
+          <div class="setting-group">
+            <h3>Profile and clock</h3>
+            <label class="field-block" for="setting-user-name">
+              <span class="field-caption">Greeting name</span>
+              <input id="setting-user-name" class="field-input" type="text" maxlength="40" placeholder="Sumit" />
+            </label>
+            <label class="toggle-row">
+              <span>Use 24-hour clock</span>
+              <input id="setting-24h" type="checkbox" />
+            </label>
+          </div>
+
+          <div class="setting-group">
+            <h3>Optional corner tools</h3>
+            <label class="toggle-row">
+              <span>Show Quick Links in top bar</span>
+              <input id="setting-show-links" type="checkbox" />
+            </label>
+            <label class="toggle-row">
+              <span>Show Focus Timer in top bar</span>
+              <input id="setting-show-timer" type="checkbox" />
+            </label>
+            <div id="timer-duration-fields" class="two-col-fields">
+              <label class="field-block" for="setting-focus-mins">
+                <span class="field-caption">Focus minutes</span>
+                <input id="setting-focus-mins" class="field-input" type="number" min="1" max="180" />
+              </label>
+              <label class="field-block" for="setting-break-mins">
+                <span class="field-caption">Break minutes</span>
+                <input id="setting-break-mins" class="field-input" type="number" min="1" max="60" />
+              </label>
+            </div>
+          </div>
+
+          <div class="setting-group">
+            <h3>Unsplash Wallpapers (Light &amp; Dark)</h3>
+            <label class="field-block" for="setting-unsplash-key">
+              <span class="field-caption">Unsplash Access Key (stored locally)</span>
+              <input
+                id="setting-unsplash-key"
+                class="field-input"
+                type="password"
+                placeholder="Paste your Unsplash Access Key"
+                autocomplete="off"
+              />
+            </label>
+
+            <div class="two-col-fields">
+              <label class="field-block" for="setting-light-collection">
+                <span class="field-caption">Light collection ID</span>
+                <input
+                  id="setting-light-collection"
+                  class="field-input"
+                  type="text"
+                  placeholder="e.g. 317099"
+                  autocomplete="off"
+                />
+              </label>
+              <label class="field-block" for="setting-dark-collection">
+                <span class="field-caption">Dark collection ID</span>
+                <input
+                  id="setting-dark-collection"
+                  class="field-input"
+                  type="text"
+                  placeholder="e.g. 1319040"
+                  autocomplete="off"
+                />
+              </label>
+            </div>
+
+            <div class="action-row">
+              <button id="refresh-wallpaper-btn" class="btn-primary" type="button">Refresh wallpaper</button>
+              <button id="clear-custom-wallpaper-btn" class="btn-secondary" type="button">Use fallback theme</button>
+            </div>
+            <p id="wallpaper-status" class="status-note" aria-live="polite"></p>
+
+            <div class="field-block">
+              <span id="fallback-swatches-label" class="field-caption">Local fallback for current mode</span>
+              <div id="wallpaper-swatches" class="wallpaper-swatches"></div>
+            </div>
+
+            <div class="action-row">
+              <label class="btn-secondary file-upload-label">
+                Upload image
+                <input id="setting-wallpaper-file" type="file" accept="image/*" hidden />
+              </label>
+            </div>
+
+            <label class="field-block" for="setting-wallpaper-url">
+              <span class="field-caption">Custom image URL (overrides mode wallpaper)</span>
+              <div class="action-row">
+                <input id="setting-wallpaper-url" class="field-input" type="url" placeholder="https://example.com/photo.jpg" />
+                <button id="apply-wallpaper-url-btn" class="btn-secondary" type="button">Apply</button>
+              </div>
+            </label>
+
+            <label class="field-block" for="setting-dim-range">
+              <span class="field-caption">Background overlay strength (<output id="dim-value-out">32%</output>)</span>
+              <input id="setting-dim-range" type="range" min="10" max="75" step="1" />
+            </label>
+
+            <label class="field-block" for="setting-blur-range">
+              <span class="field-caption">Glass blur (<output id="blur-value-out">20px</output>)</span>
+              <input id="setting-blur-range" type="range" min="6" max="32" step="1" />
+            </label>
+          </div>
+
+          <div class="setting-group">
+            <h3>Search Bangs</h3>
+            <p class="field-caption">Type a prefix + Space in the search bar (for example !gem, !gpt, !cl).</p>
+            <ul id="bangs-settings-list" class="bangs-settings-list"></ul>
+            <form id="add-bang-form" class="add-bang-form">
+              <div class="two-col-fields">
+                <label class="field-block" for="new-bang-prefix">
+                  <span class="field-caption">Prefix</span>
+                  <input id="new-bang-prefix" class="field-input" type="text" maxlength="16" placeholder="e.g. rd" required />
+                </label>
+                <label class="field-block" for="new-bang-name">
+                  <span class="field-caption">Site name</span>
+                  <input id="new-bang-name" class="field-input" type="text" maxlength="24" placeholder="e.g. Reddit" required />
+                </label>
+              </div>
+              <label class="field-block" for="new-bang-url">
+                <span class="field-caption">URL with %s</span>
+                <div class="action-row">
+                  <input id="new-bang-url" class="field-input" type="url" placeholder="https://www.reddit.com/search/?q=%s" required />
+                  <button class="btn-secondary" type="submit">Add bang</button>
+                </div>
+              </label>
+              <p id="bang-status" class="status-note" aria-live="polite"></p>
+            </form>
+          </div>
+
+          <div class="setting-group">
+            <h3>Backup</h3>
+            <div class="action-row">
+              <button id="export-backup-btn" class="btn-secondary" type="button">Export JSON</button>
+              <label class="btn-secondary file-upload-label">
+                Import JSON
+                <input id="import-backup-file" type="file" accept="application/json,.json" hidden />
+              </label>
+            </div>
+            <p id="backup-status" class="status-note" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Quote Manager Modal -->
+    <dialog id="quotes-modal" class="modal-dialog" aria-labelledby="quotes-modal-title">
+      <div class="modal-surface glass-surface">
+        <div class="modal-header">
+          <h2 id="quotes-modal-title">Quotes and Personal Mantras</h2>
+          <button class="btn-secondary close-modal-btn" data-close="quotes-modal" type="button">Close</button>
+        </div>
+
+        <div class="modal-body">
+          <div class="setting-group">
+            <label class="field-block" for="setting-quote-mode">
+              <span class="field-caption">Quote schedule</span>
+              <select id="setting-quote-mode" class="field-input">
+                <option value="per-tab">Fresh quote on every New Tab</option>
+                <option value="daily">One quote per day</option>
+              </select>
+            </label>
+          </div>
+
+          <form id="add-quote-form" class="add-quote-form">
+            <h3>Add a custom quote</h3>
+            <label class="field-block" for="new-quote-text">
+              <span class="field-caption">Quote</span>
+              <textarea
+                id="new-quote-text"
+                class="field-input"
+                rows="2"
+                maxlength="240"
+                placeholder="Write a quote or personal reminder"
+                required
+              ></textarea>
+            </label>
+            <div class="action-row">
+              <label class="field-block grow" for="new-quote-author">
+                <span class="field-caption">Author (optional)</span>
+                <input id="new-quote-author" class="field-input" type="text" maxlength="60" placeholder="Me" />
+              </label>
+              <button class="btn-primary align-end" type="submit">Save</button>
+            </div>
+          </form>
+
+          <div class="quotes-list-section">
+            <h3>Saved library</h3>
+            <ul id="quotes-manager-list" class="quotes-manager-list"></ul>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Add / Edit Quick Link Modal -->
+    <dialog id="link-modal" class="modal-dialog modal-dialog-sm" aria-labelledby="link-modal-title">
+      <div class="modal-surface glass-surface">
+        <div class="modal-header">
+          <h2 id="link-modal-title">Add Quick Link</h2>
+          <button class="btn-secondary close-modal-btn" data-close="link-modal" type="button">Close</button>
+        </div>
+        <form id="link-form" class="modal-body">
+          <input id="link-edit-id" type="hidden" />
+          <label class="field-block" for="link-label-input">
+            <span class="field-caption">Label</span>
+            <input id="link-label-input" class="field-input" type="text" maxlength="24" placeholder="Notion" required />
+          </label>
+          <label class="field-block" for="link-url-input">
+            <span class="field-caption">URL</span>
+            <input id="link-url-input" class="field-input" type="text" placeholder="https://notion.so" required />
+          </label>
+          <div class="modal-footer">
+            <button id="delete-link-btn" class="btn-danger" type="button" hidden>Remove</button>
+            <button class="btn-primary" type="submit">Save</button>
+          </div>
+        </form>
+      </div>
+    </dialog>
+
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>
