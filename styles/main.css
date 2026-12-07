@@ -386,9 +386,30 @@ body.is-zen .wallpaper-scrim {
   transition: color 0.18s ease;
 }
 
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-emblem {
+  flex-shrink: 0;
+  filter: drop-shadow(0 1px 6px rgba(0, 0, 0, 0.35));
+}
+
+.brand-emblem-north {
+  fill: var(--accent);
+  opacity: 0.88;
+  transition: opacity 0.18s ease;
+}
+
 .brand-mark:hover,
 .top-link-btn:hover {
   color: var(--ink-primary);
+}
+
+.brand-mark:hover .brand-emblem-north {
+  opacity: 1;
 }
 
 .top-link-btn {

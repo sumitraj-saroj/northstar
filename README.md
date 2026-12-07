@@ -106,7 +106,7 @@ northstar/
 │   └── wallpapers.js        # Unsplash client, download ping, and mode fallbacks
 ├── tests/                   # Node built-in test runner unit tests
 ├── fonts/                   # Self-hosted Playfair Display & Inter woff2 files
-├── icons/                   # Extension icons (16, 48, 128)
+├── icons/                   # Polaris compass icons (16, 32, 48, 128, SVG)
 ├── wallpapers/              # Bundled fallback scenic wallpapers
 ├── docs/preview.png         # Dashboard screenshot
 └── .github/workflows/ci.yml # CI workflow for syntax & unit test checks

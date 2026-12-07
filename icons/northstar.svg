@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <clipPath id="tileClip">
+      <rect x="0" y="0" width="128" height="128" rx="28" />
+    </clipPath>
+
+    <linearGradient id="bgGrad" x1="14" y1="8" x2="116" y2="122" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B121C" />
+      <stop offset="55%" stop-color="#0E1724" />
+      <stop offset="100%" stop-color="#070B12" />
+    </linearGradient>
+
+    <radialGradient id="auroraGlow" cx="64" cy="60" r="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5EEAD4" stop-opacity="0.24" />
+      <stop offset="48%" stop-color="#0F766E" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#070B12" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="rimStroke" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.24" />
+      <stop offset="50%" stop-color="#5EEAD4" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.06" />
+    </linearGradient>
+
+    <linearGradient id="northLit" x1="64" y1="14" x2="58" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#CCFBF1" />
+    </linearGradient>
+
+    <linearGradient id="northShade" x1="64" y1="14" x2="70" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5EEAD4" />
+      <stop offset="100%" stop-color="#0D9488" />
+    </linearGradient>
+
+    <linearGradient id="westLit" x1="24" y1="64" x2="62" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8FAFC" />
+      <stop offset="100%" stop-color="#CBD5E1" />
+    </linearGradient>
+
+    <linearGradient id="eastLit" x1="104" y1="64" x2="66" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E2E8F0" />
+      <stop offset="100%" stop-color="#94A3B8" />
+    </linearGradient>
+
+    <linearGradient id="southLit" x1="64" y1="108" x2="58" y2="66" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#CBD5E1" />
+      <stop offset="100%" stop-color="#64748B" />
+    </linearGradient>
+
+    <radialGradient id="coreSpark" cx="64" cy="64" r="16" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#5EEAD4" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <g clip-path="url(#tileClip)">
+    <!-- Nocturnal slate tile -->
+    <rect x="0" y="0" width="128" height="128" fill="url(#bgGrad)" />
+    <rect x="0" y="0" width="128" height="128" fill="url(#auroraGlow)" />
+
+    <!-- Subtle inner celestial horizon ring with open True-North zenith break -->
+    <path
+      d="M 74.9 23.4 A 42 42 0 1 1 53.1 23.4"
+      stroke="#E2E8F0"
+      stroke-opacity="0.3"
+      stroke-width="1.6"
+      stroke-linecap="round"
+    />
+    <!-- Faint inner astrolabe ring -->
+    <circle cx="64" cy="64" r="27" stroke="#5EEAD4" stroke-opacity="0.18" stroke-width="1" />
+
+    <!-- Subtle cardinal meridian ticks -->
+    <line x1="109" y1="64" x2="114.5" y2="64" stroke="#E2E8F0" stroke-opacity="0.34" stroke-width="1.5" stroke-linecap="round" />
+    <line x1="13.5" y1="64" x2="19" y2="64" stroke="#E2E8F0" stroke-opacity="0.34" stroke-width="1.5" stroke-linecap="round" />
+    <line x1="64" y1="111" x2="64" y2="116" stroke="#E2E8F0" stroke-opacity="0.3" stroke-width="1.5" stroke-linecap="round" />
+
+    <!-- Secondary 45-degree ordinal compass rays -->
+    <polygon points="82.5,45.5 64,64 60.8,60.8" fill="#CBD5E1" fill-opacity="0.72" />
+    <polygon points="82.5,45.5 67.2,67.2 64,64" fill="#475569" fill-opacity="0.9" />
+
+    <polygon points="82.5,82.5 64,64 67.2,60.8" fill="#94A3B8" fill-opacity="0.65" />
+    <polygon points="82.5,82.5 60.8,67.2 64,64" fill="#334155" fill-opacity="0.9" />
+
+    <polygon points="45.5,82.5 64,64 60.8,60.8" fill="#CBD5E1" fill-opacity="0.62" />
+    <polygon points="45.5,82.5 67.2,67.2 64,64" fill="#334155" fill-opacity="0.9" />
+
+    <polygon points="45.5,45.5 60.8,67.2 64,64" fill="#475569" fill-opacity="0.9" />
+    <polygon points="45.5,45.5 67.2,60.8 64,64" fill="#E2E8F0" fill-opacity="0.78" />
+
+    <!-- Soft luminous core glow -->
+    <circle cx="64" cy="64" r="16" fill="url(#coreSpark)" />
+
+    <!-- Primary 4-point beveled Polaris compass rose -->
+    <!-- West arm -->
+    <polygon points="24,64 56.5,56.5 64,64" fill="url(#westLit)" />
+    <polygon points="24,64 64,64 56.5,71.5" fill="#64748B" />
+
+    <!-- East arm -->
+    <polygon points="104,64 64,64 71.5,56.5" fill="url(#eastLit)" />
+    <polygon points="104,64 71.5,71.5 64,64" fill="#475569" />
+
+    <!-- South arm -->
+    <polygon points="64,108 56.5,71.5 64,64" fill="url(#southLit)" />
+    <polygon points="64,108 64,64 71.5,71.5" fill="#334155" />
+
+    <!-- True-North spire piercing above horizon ring -->
+    <polygon points="64,14 64,64 56.5,56.5" fill="url(#northLit)" />
+    <polygon points="64,14 71.5,56.5 64,64" fill="url(#northShade)" />
+
+    <!-- Center jewel pivot -->
+    <circle cx="64" cy="64" r="3.6" fill="#0B121C" />
+    <circle cx="64" cy="64" r="2" fill="#F8FAFC" />
+
+    <!-- Tactile glass edge rim -->
+    <rect x="0.75" y="0.75" width="126.5" height="126.5" rx="27.25" stroke="url(#rimStroke)" stroke-width="1.5" />
+  </g>
+</svg>
